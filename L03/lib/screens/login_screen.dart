@@ -159,21 +159,61 @@ class LoginScreen extends StatelessWidget {
 
               // TODO 3.1  เว้น 24 → ปุ่ม 'เข้าสู่ระบบ'
               //   ElevatedButton( style: AppButtons.primary, onPressed: () {}, child: const Text('เข้าสู่ระบบ') )
-             
+              const SizedBox(height: 24),
+              ElevatedButton(
+                style: AppButtons.primary,
+                onPressed: () {},
+                child: const Text('เข้าสู่ระบบ'),
+              ),
+
               // TODO 3.2  เว้น 16 → แถบ  ——— หรือ ———
               //   Row ที่มี 3 ลูก:  Expanded(child: Divider())
               //                    → Padding เว้นซ้าย-ขวา 12 ครอบ Text('หรือ', style: AppText.small)
               //                    → Expanded(child: Divider())
-             
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(
+                      'หรือ',
+                      style: AppText.small,
+                    ),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+
               // TODO 3.3  เว้น 16 → ปุ่ม 'เข้าสู่ระบบด้วยบัญชีคณะ'
               //   OutlinedButton( style: AppButtons.outline, onPressed: () {}, child: ... )
-              
+              const SizedBox(height: 16),
+              OutlinedButton(
+                style: AppButtons.outline,
+                onPressed: () {},
+                child: const Text('เข้าสู่ระบบด้วยบัญชีคณะ'),
+              ),
+
               // TODO 3.4  บรรทัดล่างสุดติดขอบล่าง เว้นจากขอบล่าง 28
               //   const Spacer()  ดันของข้างล่างลงไปติดขอบล่าง
               //   → Row จัดกึ่งกลาง (mainAxisAlignment: MainAxisAlignment.center) มี 2 ข้อความ:
               //       'ยังไม่มีบัญชี? ' (style: AppText.subtitle)  และ  'สมัครสมาชิก' (style: AppText.link)
               //   → const SizedBox(height: 28)
-
+              const Spacer(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'ยังไม่มีบัญชี? ',
+                    style: AppText.subtitle,
+                  ),
+                  Text(
+                    'สมัครสมาชิก',
+                    style: AppText.link,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 28),
             ],
           ),
         ),
@@ -181,3 +221,4 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
+
