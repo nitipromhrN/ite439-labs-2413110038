@@ -1,6 +1,6 @@
 // ============================================================
 // L03 · Lab ส่วนที่ 1 — ประกอบหน้า Login (ข้อ 1–3)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: 2413110038  รหัสนักศึกษา: 2413110038
 // ============================================================
 //
 // ก่อนเริ่ม: เปิด lib/main.dart แก้เป็น  const int kScreen = 2;  › Ctrl + S › กด R ใน terminal
@@ -84,131 +84,33 @@ class LoginScreen extends StatelessWidget {
               //                     → เว้น 10 → 'you@tni.ac.th' (style: AppText.hint)
               //   ใบ้: เส้นขอบเขียนว่า  border: Border.all(color: AppColors.border, width: 1.5)
              // หมายเหตุ: ในคอมเมนต์ระบุ 40 แต่ในชีทระบุ 43 เลือกใช้ตามไฟล์โค้ดได้เลยครับ
-              const SizedBox(height: 43),
-              Text(
-                'อีเมล',
-                style: AppText.label,
-              ),
-              const SizedBox(height: 8),
-              Container(
-                height: 52,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.mail_outline,
-                      size: 18,
-                      color: AppColors.muted,
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      'you@tni.ac.th',
-                      style: AppText.hint,
-                    ),
-                  ],
-                ),
-              ),
+              
               // TODO 2.2  ช่องรหัสผ่าน หน้าตาเหมือนช่องอีเมล (ก๊อปจาก 2.1 มาแก้ได้)
               //   เว้น 16 → ป้าย 'รหัสผ่าน' → ไอคอน Icons.lock_outline → ข้อความ '••••••••'
-              const SizedBox(height: 16),
-              Text(
-                'รหัสผ่าน',
-                style: AppText.label,
-              ),
-              const SizedBox(height: 8),
-              Container(
-                height: 52,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.lock_outline,
-                      size: 18,
-                      color: AppColors.muted,
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      '••••••••',
-                      style: AppText.hint,
-                    ),
-                  ],
-                ),
-              ),
+             
               // TODO 2.3  'ลืมรหัสผ่าน?' ชิดขวา (style: AppText.link) เว้นจากช่องบน 12
               //   ระวัง: Column stretch อยู่ จัดชิดขวาต้องครอบ  Align(alignment: Alignment.centerRight, child: ...)
-              const SizedBox(height: 12),
-              Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  'ลืมรหัสผ่าน?',
-                  style: AppText.link,
-                ),
-              ),
+              
               // ===== ข้อ 3 — ปุ่มและบรรทัดล่างสุด ======================
               // ท่าที่ใช้ซ้ำจากหน้าฝึก: Expanded (ขั้น 5) · Row จัดกลาง (ขั้น 4) · Spacer (สไลด์หน้า 27)
 
               // TODO 3.1  เว้น 24 → ปุ่ม 'เข้าสู่ระบบ'
               //   ElevatedButton( style: AppButtons.primary, onPressed: () {}, child: const Text('เข้าสู่ระบบ') )
-              const SizedBox(height: 24),
-              ElevatedButton(
-                style: AppButtons.primary,
-                onPressed: () {},
-                child: const Text('เข้าสู่ระบบ'),
-              ),
+             
               // TODO 3.2  เว้น 16 → แถบ  ——— หรือ ———
               //   Row ที่มี 3 ลูก:  Expanded(child: Divider())
               //                    → Padding เว้นซ้าย-ขวา 12 ครอบ Text('หรือ', style: AppText.small)
               //                    → Expanded(child: Divider())
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  const Expanded(child: Divider()),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(
-                      'หรือ',
-                      style: AppText.small,
-                    ),
-                  ),
-                  const Expanded(child: Divider()),
-                ],
-              ),
+             
               // TODO 3.3  เว้น 16 → ปุ่ม 'เข้าสู่ระบบด้วยบัญชีคณะ'
               //   OutlinedButton( style: AppButtons.outline, onPressed: () {}, child: ... )
-              const SizedBox(height: 16),
-              OutlinedButton(
-                style: AppButtons.outline,
-                onPressed: () {},
-                child: const Text('เข้าสู่ระบบด้วยบัญชีคณะ'),
-              ),
+              
               // TODO 3.4  บรรทัดล่างสุดติดขอบล่าง เว้นจากขอบล่าง 28
               //   const Spacer()  ดันของข้างล่างลงไปติดขอบล่าง
               //   → Row จัดกึ่งกลาง (mainAxisAlignment: MainAxisAlignment.center) มี 2 ข้อความ:
               //       'ยังไม่มีบัญชี? ' (style: AppText.subtitle)  และ  'สมัครสมาชิก' (style: AppText.link)
               //   → const SizedBox(height: 28)
-              const Spacer(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'ยังไม่มีบัญชี? ',
-                    style: AppText.subtitle,
-                  ),
-                  Text(
-                    'สมัครสมาชิก',
-                    style: AppText.link,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 28),
+
             ],
           ),
         ),
